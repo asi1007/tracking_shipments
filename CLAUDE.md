@@ -4,7 +4,7 @@
 
 ## アーキテクチャ
 
-DDD構造（`/Users/wadaatsushi/.claude/CLAUDE.md` の「フォルダ構造指針」に準拠）。
+DDD構造（`~/.claude/CLAUDE.md` の「フォルダ構造指針」に準拠）。
 
 ```
 src/
@@ -39,9 +39,11 @@ pytest.ini                                   # pythonpath = src
 
 ## 実行・デプロイ
 
+手元ではまず automation のルートで `uv run ops/setup_python.py --chromium procurements/tracking_shipments` を実行する。以降はこのプロジェクト内で作業する。
+
 | コマンド | 用途 |
 |---|---|
-| `python src/main.py` | ローカル実行（要 `service_account.json`） |
+| `uv run --locked python src/main.py` | ローカル実行（要 `service_account.json`） |
 | `./deploy.sh` | Cloud Build → Artifact Registry push → Cloud Run Jobs deploy |
 | `./deploy.sh build` / `push` / `deploy` | 段階的デプロイ |
 | `./setup_scheduler.sh` | Cloud Scheduler でジョブ定期実行を設定 |
@@ -64,12 +66,11 @@ GCPプロジェクト: `yiwu-automate`
 ## 既知の課題
 
 - `domain/` 層が未実装（Entity / ValueObject / Repository インターフェース）。現状は infrastructure / usecases の2層のみ
-- `venv/` が壊れている（パスに非ASCIIが入った状態で作られた残骸）。テスト実行は `/opt/homebrew/bin/pytest` を使う運用
 
 ## テスト
 
 ```bash
-pytest                  # pytest.ini の testpaths=src/tests を自動検出
+uv run --locked python -m pytest src/tests
 ```
 
 ## ログ
