@@ -29,4 +29,4 @@ Thumbs.db
 
 # Playwright
 playwright/.local-browsers/
-
+.venv/
